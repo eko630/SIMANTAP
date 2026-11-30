@@ -746,9 +746,9 @@
     }
     .student-card-body {
       flex: 1;
-      padding: 11px 14px 8px;
+      padding: 18px 14px 10px;
       display: flex;
-      align-items: stretch;
+      align-items: flex-start;
       gap: 11px;
       position: relative;
     }
@@ -761,7 +761,8 @@
       border: 2px solid #ffffff;
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.16);
       flex-shrink: 0;
-      align-self: center;
+      align-self: flex-start;
+      margin-top: 0;
     }
     .student-card-info {
       flex: 1;
@@ -769,6 +770,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      align-self: stretch;
     }
     .student-card-title-badge {
       font-size: 0.62rem;
@@ -776,7 +778,8 @@
       color: #1e3a8a;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      margin-bottom: 3px;
+      line-height: 1.1;
+      margin-bottom: 4px;
     }
     .student-card-table {
       width: 100%;
@@ -809,6 +812,7 @@
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
+      align-self: stretch;
     }
     #qr-code-target,
     .qr-code-box-mini {
@@ -2038,6 +2042,66 @@
           </thead>
           <tbody id="upload-preview-tbody"></tbody>
         </table>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 18px;">
+      <button type="button" class="btn btn-outline" style="flex: 1;" onclick="window.closeModal('modal-upload-siswa')">Batal</button>
+      <button type="button" id="btn-confirm-upload-siswa" class="btn btn-primary" style="flex: 2;" disabled>
+        <i class="fa-solid fa-cloud-arrow-up"></i> Simpan Semua Siswa
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL 3: KARTU PELAJAR & QR CODE SISWA ==================== -->
+<div id="modal-qr-card" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width: 500px;">
+    <div class="modal-header">
+      <h3 style="font-size: 1.05rem; font-weight: 800;">Kartu Pelajar & QR Permakanan</h3>
+      <button type="button" class="btn btn-outline btn-sm" onclick="window.closeModal('modal-qr-card')">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div id="qr-card-stage" class="qr-card-responsive-stage">
+      <div id="printable-qr-card" class="qr-id-card">
+        <div class="student-card-header">
+          <div class="student-card-logo" id="qr-card-kemensos-box"></div>
+          <div class="student-card-head-text" style="text-align: center;">
+            <div class="student-card-ministry" id="qr-card-ministry">KEMENTERIAN SOSIAL REPUBLIK INDONESIA</div>
+            <div class="student-card-school" id="qr-card-school-subtitle">SEKOLAH RAKYAT TERINTEGRASI 1 KABUPATEN BONE</div>
+            <div class="student-card-address" id="qr-card-address">Jl. Veteran Selatan, Bajoe, Kec. Tanete Riattang Timur, Kabupaten Bone</div>
+          </div>
+          <div class="student-card-logo" id="qr-card-logo-box"></div>
+        </div>
+
+        <div class="student-card-body">
+          <img id="qr-card-photo" src="" alt="Foto Siswa" class="student-card-photo">
+          <div class="student-card-info">
+            <div>
+              <div class="student-card-title-badge">KARTU PELAJAR &amp; TATA PERMAKANAN</div>
+              <table class="student-card-table">
+                <tr><td>Nama</td><td>:</td><td id="qr-card-nama">-</td></tr>
+                <tr><td>NIK</td><td>:</td><td id="qr-card-nik">-</td></tr>
+                <tr><td>Jenjang</td><td>:</td><td id="qr-card-jenjang">-</td></tr>
+                <tr><td>Asrama</td><td>:</td><td id="qr-card-kelas">-</td></tr>
+                <tr><td>J. Kelamin</td><td>:</td><td id="qr-card-jk">-</td></tr>
+              </table>
+            </div>
+            <div style="font-size: 0.5rem; color: #475569; font-weight: 700;">SIMANTAP • Kartu Identitas Konsumsi Siswa</div>
+          </div>
+          <div class="student-card-right">
+            <div id="qr-code-target"></div>
+            <div class="student-card-sign">
+              <div>Kepala Sekolah,</div>
+              <div style="height: 12px;"></div>
+              <div id="qr-card-kepsek" style="font-weight: 800; text-decoration: underline;">Resky Januarty, S.Pd.,M.Pd</div>
+              <div id="qr-card-nip-kepsek">NIP. 199001152019032018</div>
+            </div>
+          </div>
+        </div>
+        <div class="student-card-footer-strip"></div>
       </div>
     </div>
 
@@ -4257,9 +4321,9 @@
             .pc-addr { font-size: 4.5pt; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
             .pc-body {
               flex: 1;
-              padding: 2.4mm 3mm 1.8mm;
+              padding: 4.2mm 3mm 2.2mm;
               display: flex;
-              align-items: stretch;
+              align-items: flex-start;
               gap: 2.5mm;
             }
             .pc-photo {
@@ -4269,7 +4333,8 @@
               object-fit: cover;
               background: #dc2626;
               border: 0.5mm solid #fff;
-              align-self: center;
+              align-self: flex-start;
+              margin-top: 0;
               flex-shrink: 0;
             }
             .pc-info {
@@ -4278,8 +4343,9 @@
               display: flex;
               flex-direction: column;
               justify-content: space-between;
+              align-self: stretch;
             }
-            .pc-badge { font-size: 5.4pt; font-weight: 800; color: #1e3a8a; margin-bottom: 0.8mm; }
+            .pc-badge { font-size: 5.4pt; font-weight: 800; color: #1e3a8a; line-height: 1.1; margin-bottom: 1mm; }
             .pc-table { width: 100%; border-collapse: collapse; font-size: 5.4pt; line-height: 1.24; }
             .pc-table td { padding: 0.2mm 0.4mm; vertical-align: top; color: #0f172a; }
             .pc-table td:first-child { width: 13mm; font-weight: 700; color: #334155; }
@@ -4292,6 +4358,7 @@
               align-items: center;
               justify-content: space-between;
               flex-shrink: 0;
+              align-self: stretch;
             }
             .pc-qr-wrap {
               padding: 1mm;
