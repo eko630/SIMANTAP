@@ -1144,11 +1144,17 @@
       #sec-siswa .glass-card > div:first-child > div:first-child {
         min-width: 0 !important;
         width: 100%;
-        flex-direction: column;
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
         gap: 8px !important;
       }
-      #search-siswa-input,
-      #filter-siswa-jenjang {
+      #search-siswa-input {
+        grid-column: span 2;
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      #filter-siswa-jenjang,
+      #filter-siswa-jk {
         min-width: 0 !important;
         width: 100% !important;
       }
@@ -1514,13 +1520,18 @@
       <section id="sec-siswa" class="app-section hidden">
         <div class="glass-card" style="padding: 20px;">
           <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px;">
-            <div style="display: flex; flex-wrap: wrap; gap: 10px; flex: 1; min-width: 250px;">
-              <input type="text" id="search-siswa-input" class="form-control" style="flex: 1; min-width: 190px;" placeholder="Cari NIK, Nama Siswa, atau Asrama...">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; flex: 1; min-width: 260px;">
+              <input type="text" id="search-siswa-input" class="form-control" style="flex: 1; min-width: 180px;" placeholder="Cari NIK, Nama Siswa, atau Asrama...">
               <select id="filter-siswa-jenjang" class="form-control" style="width: auto;">
                 <option value="ALL">Semua Jenjang</option>
                 <option value="SRD">SRD</option>
                 <option value="SRMP">SRMP</option>
                 <option value="SRMA">SRMA</option>
+              </select>
+              <select id="filter-siswa-jk" class="form-control" style="width: auto;">
+                <option value="ALL">Semua Jenis Kelamin</option>
+                <option value="L">Laki-laki (L)</option>
+                <option value="P">Perempuan (P)</option>
               </select>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -3339,14 +3350,16 @@
     if (!tbody) return;
     const search = (document.getElementById('search-siswa-input')?.value || '').toLowerCase();
     const jenjang = document.getElementById('filter-siswa-jenjang')?.value || 'ALL';
+    const jk = document.getElementById('filter-siswa-jk')?.value || 'ALL';
 
     const filtered = appState.siswaList.filter(s => {
       const matchJenjang = jenjang === 'ALL' || s.jenjang === jenjang;
+      const matchJk = jk === 'ALL' || s.jenis_kelamin === jk;
       const matchSearch = !search ||
         s.nama_lengkap.toLowerCase().includes(search) ||
         s.nik.toLowerCase().includes(search) ||
         (s.kelas || '').toLowerCase().includes(search);
-      return matchJenjang && matchSearch;
+      return matchJenjang && matchJk && matchSearch;
     });
 
     if (filtered.length === 0) {
@@ -3386,6 +3399,7 @@
 
   document.getElementById('search-siswa-input')?.addEventListener('input', renderSiswaTable);
   document.getElementById('filter-siswa-jenjang')?.addEventListener('change', renderSiswaTable);
+  document.getElementById('filter-siswa-jk')?.addEventListener('change', renderSiswaTable);
 
   document.getElementById('btn-open-add-siswa')?.addEventListener('click', () => {
     document.getElementById('modal-siswa-title').textContent = 'Tambah Data Siswa';
@@ -4155,14 +4169,16 @@
   document.getElementById('btn-print-all-qr')?.addEventListener('click', async () => {
     const search = (document.getElementById('search-siswa-input')?.value || '').toLowerCase();
     const jenjang = document.getElementById('filter-siswa-jenjang')?.value || 'ALL';
+    const jk = document.getElementById('filter-siswa-jk')?.value || 'ALL';
 
     const targetStudents = appState.siswaList.filter(s => {
       const matchJenjang = jenjang === 'ALL' || s.jenjang === jenjang;
+      const matchJk = jk === 'ALL' || s.jenis_kelamin === jk;
       const matchSearch = !search ||
         s.nama_lengkap.toLowerCase().includes(search) ||
         s.nik.toLowerCase().includes(search) ||
         (s.kelas || '').toLowerCase().includes(search);
-      return matchJenjang && matchSearch;
+      return matchJenjang && matchJk && matchSearch;
     });
 
     if (targetStudents.length === 0) {
