@@ -711,13 +711,14 @@
       text-transform: uppercase;
     }
     .student-card-school {
-      font-size: 0.64rem;
+      font-size: 0.58rem;
       font-weight: 800;
       color: #ffffff;
       text-transform: uppercase;
       margin: 1px 0 2px;
       line-height: 1.15;
-      letter-spacing: -0.1px;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
     }
     .student-card-address {
       font-size: 0.52rem;
@@ -773,13 +774,14 @@
       align-self: stretch;
     }
     .student-card-title-badge {
-      font-size: 0.62rem;
+      font-size: 0.56rem;
       font-weight: 800;
       color: #1e3a8a;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.3px;
       line-height: 1.1;
       margin-bottom: 4px;
+      white-space: nowrap;
     }
     .student-card-table {
       width: 100%;
@@ -809,7 +811,7 @@
     .student-card-right {
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       flex-shrink: 0;
       align-self: stretch;
@@ -824,13 +826,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      align-self: center;
     }
     .student-card-sign {
-      text-align: right;
-      font-size: 0.5rem;
-      line-height: 1.18;
+      text-align: left;
+      font-size: 0.47rem;
+      line-height: 1.25;
       color: #1e293b;
-      margin-top: 3px;
+      margin-top: 4px;
+      white-space: nowrap;
+    }
+    .student-card-sign-name {
+      font-weight: 800;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 1.5px;
+      margin-bottom: 2.5px;
+      display: inline-block;
     }
     .student-card-footer-strip {
       height: 6px;
@@ -2100,14 +2111,14 @@
                 <tr><td>J. Kelamin</td><td>:</td><td id="qr-card-jk">-</td></tr>
               </table>
             </div>
-            <div style="font-size: 0.5rem; color: #475569; font-weight: 700;">SIMANTAP • Kartu Identitas Konsumsi Siswa</div>
+            <div style="font-size: 0.46rem; color: #475569; font-weight: 700; white-space: nowrap;">SIMANTAP • Kartu Identitas Konsumsi Siswa</div>
           </div>
           <div class="student-card-right">
             <div id="qr-code-target"></div>
             <div class="student-card-sign">
               <div>Kepala Sekolah,</div>
               <div style="height: 12px;"></div>
-              <div id="qr-card-kepsek" style="font-weight: 800; text-decoration: underline;">Resky Januarty, S.Pd.,M.Pd</div>
+              <div id="qr-card-kepsek" class="student-card-sign-name">Resky Januarty, S.Pd.,M.Pd</div>
               <div id="qr-card-nip-kepsek">NIP. 199001152019032018</div>
             </div>
           </div>
@@ -4264,8 +4275,8 @@
                 </div>
                 <div class="pc-sign">
                   <div>Kepala Sekolah,</div>
-                  <div style="height:4mm;"></div>
-                  <div style="font-weight:800;text-decoration:underline;">${cfg.nama_kepsek || DEFAULT_SEKOLAH_CONFIG.nama_kepsek}</div>
+                  <div style="height:3.8mm;"></div>
+                  <div class="pc-sign-name">${cfg.nama_kepsek || DEFAULT_SEKOLAH_CONFIG.nama_kepsek}</div>
                   <div>NIP. ${cfg.nip_kepsek || '-'}</div>
                 </div>
               </div>
@@ -4332,19 +4343,19 @@
               flex-shrink: 0;
             }
             .pc-head-text { flex: 1; text-align: center; min-width: 0; line-height: 1.15; }
-            .pc-ministry { font-size: 5pt; font-weight: 700; color: #93c5fd; }
-            .pc-school { font-size: 5.7pt; font-weight: 800; color: #fff; margin: 0.4mm 0; }
-            .pc-addr { font-size: 4.5pt; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            .pc-ministry { font-size: 4.8pt; font-weight: 700; color: #93c5fd; white-space: nowrap; }
+            .pc-school { font-size: 5.1pt; font-weight: 800; color: #fff; margin: 0.4mm 0; white-space: nowrap; letter-spacing: -0.15px; }
+            .pc-addr { font-size: 4.3pt; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
             .pc-body {
               flex: 1;
               padding: 4.2mm 3mm 2.2mm;
               display: flex;
               align-items: flex-start;
-              gap: 2.5mm;
+              gap: 2.3mm;
             }
             .pc-photo {
-              width: 16mm;
-              height: 21mm;
+              width: 15.5mm;
+              height: 20.5mm;
               border-radius: 1.5mm;
               object-fit: cover;
               background: #dc2626;
@@ -4361,17 +4372,17 @@
               justify-content: space-between;
               align-self: stretch;
             }
-            .pc-badge { font-size: 5.4pt; font-weight: 800; color: #1e3a8a; line-height: 1.1; margin-bottom: 1mm; }
-            .pc-table { width: 100%; border-collapse: collapse; font-size: 5.4pt; line-height: 1.24; }
+            .pc-badge { font-size: 4.9pt; font-weight: 800; color: #1e3a8a; line-height: 1.1; margin-bottom: 1mm; white-space: nowrap; }
+            .pc-table { width: 100%; border-collapse: collapse; font-size: 5.2pt; line-height: 1.24; }
             .pc-table td { padding: 0.2mm 0.4mm; vertical-align: top; color: #0f172a; }
-            .pc-table td:first-child { width: 13mm; font-weight: 700; color: #334155; }
+            .pc-table td:first-child { width: 12.5mm; font-weight: 700; color: #334155; }
             .pc-table td:nth-child(2) { width: 2mm; font-weight: 700; }
             .pc-table td:last-child { font-weight: 700; }
-            .pc-foot-note { font-size: 4.5pt; color: #475569; font-weight: 700; }
+            .pc-foot-note { font-size: 4.1pt; color: #475569; font-weight: 700; white-space: nowrap; }
             .pc-right {
               display: flex;
               flex-direction: column;
-              align-items: center;
+              align-items: flex-end;
               justify-content: space-between;
               flex-shrink: 0;
               align-self: stretch;
@@ -4381,12 +4392,21 @@
               background: #fff;
               border-radius: 1.5mm;
               border: 0.3mm solid #cbd5e1;
+              align-self: center;
             }
             .pc-sign {
-              text-align: right;
-              font-size: 4.3pt;
-              line-height: 1.15;
+              text-align: left;
+              font-size: 4.2pt;
+              line-height: 1.25;
               color: #1e293b;
+              white-space: nowrap;
+            }
+            .pc-sign-name {
+              font-weight: 800;
+              border-bottom: 0.25mm solid #1e293b;
+              padding-bottom: 0.4mm;
+              margin-bottom: 0.7mm;
+              display: inline-block;
             }
             .pc-strip {
               height: 1.4mm;
